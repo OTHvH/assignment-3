@@ -1,0 +1,17 @@
+// Expected: 79 = 7 + (12 + 7) + (12 + 8) + (12 + 9) + 12.
+sum_loop(a: int, b: int, n: int): int {
+    i: int = 0
+    fixed: int = a + b
+    total: int = a + i
+    while i < n {
+        again: int = a + b
+        varying: int = a + i
+        total = total + again + varying
+        i = i + 1
+    }
+    return total + fixed
+}
+
+main(): int {
+    return sum_loop(7, 5, 3)
+}

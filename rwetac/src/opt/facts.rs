@@ -10,6 +10,7 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
+use crate::opt::available_expressions;
 use crate::opt::cfg::Cfg;
 use crate::opt::liveness::LivenessAnalysis;
 use crate::opt::reaching::ReachingAnalysis;
@@ -66,6 +67,7 @@ pub fn run(cfg: &Cfg, request: FactsRequest) -> FactDump {
             let results = solve(cfg, live_ana.clone());
             collect(cfg, &live_ana, &results, "live variables", request.all)
         }
+        FactsKind::Available => available_expressions::dump_facts(cfg, request.all),
     }
 }
 
@@ -128,10 +130,10 @@ pub fn collect<A: Analysis>(
     }
 }
 
-/// Names the compiler makes up: temporaries and the stack pointer. An item
-/// starts with the variable's name (`tmp.4`, `tmp.4@3001`).
+/// Check each token so either operand of an expression can be a temporary.
 fn is_temporary(item: &str) -> bool {
-    item.starts_with("tmp.") || item.starts_with("__stack_pointer")
+    item.split_whitespace()
+        .any(|token| token.starts_with("tmp.") || token.starts_with("__stack_pointer"))
 }
 
 /// Writes `dump` next to the other debug files, as

@@ -1,0 +1,10 @@
+// Expected: 24. Both additions are in the same basic block.
+repeat_sum(a: int, b: int): int {
+    x: int = a + b
+    y: int = a + b
+    return x + y
+}
+
+main(): int {
+    return repeat_sum(7, 5)
+}

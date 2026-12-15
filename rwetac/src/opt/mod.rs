@@ -8,6 +8,7 @@
 //! The optimization pipeline is driven by [`optimizer::optmize`], which
 //! iterates analyses and transformations until a fixed point is reached.
 
+pub mod available_expressions;
 pub mod cfg;
 pub mod dominators;
 pub mod facts;

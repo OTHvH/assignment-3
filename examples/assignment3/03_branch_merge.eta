@@ -1,0 +1,26 @@
+// Expected: 86. The four calls return 24, 24, 24 and 14.
+both_paths(a: int, b: int, take: bool): int {
+    x: int = 0
+    if take {
+        x = a + b
+    } else {
+        x = a + b
+    }
+    return x + (a + b)
+}
+
+one_path(a: int, b: int, take: bool): int {
+    x: int = 0
+    if take {
+        x = a + b
+    } else {
+        x = a - b
+    }
+    return x + (a + b)
+}
+
+main(): int {
+    both: int = both_paths(7, 5, true) + both_paths(7, 5, false)
+    one: int = one_path(7, 5, true) + one_path(7, 5, false)
+    return both + one
+}

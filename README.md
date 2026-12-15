@@ -1,4 +1,59 @@
-# Assignment 2 — Better Diagnostics
+# Assignment 3 — Available Expressions and CSE
+
+**Course:** Formal Languages & Compilers — University of Trento
+
+This Eta compiler uses a forward Available Expressions analysis to find arithmetic
+already computed on every incoming path. Common Subexpression Elimination (CSE)
+replaces a repeated calculation with a copy when a variable still holds the result
+on all paths, including across basic blocks.
+
+The analysis recognizes ordered `i64` addition, subtraction, and multiplication
+over eligible variables and constants. It excludes memory, globals, and the
+stack pointer. CSE leaves a computation alone if it cannot prove that a safe
+result holder exists.
+
+## Build and test
+
+With stable Rust and Cargo, run from the repository root (PowerShell):
+
+```powershell
+$env:INSTA_UPDATE = 'no'
+cargo build --workspace
+cargo test --workspace
+```
+
+## Cross-block example
+
+```powershell
+$src = 'examples/assignment3/02_cross_block.eta'
+cargo run --bin rwetac -- --facts available --facts-all $src
+cargo run --bin rwetac -- --passes cse --dump --count $src
+Select-String -Path 'examples/assignment3/02_cross_block_debug/*.debug.wtac' -Pattern 'tmp\.3 : i64'
+cargo run --bin runtime -- 'examples/assignment3/02_cross_block.wat'
+```
+
+The optimized WTAC replaces `tmp.3 : i64 = a.0 + b.1` with
+`tmp.3 : i64 = tmp.2`. The runtime returns `[I64(48)]`. CSE also runs with `--opt`.
+
+## Examples and results
+
+- [Same-block reuse](examples/assignment3/01_repeated.eta)
+- [Cross-block reuse](examples/assignment3/02_cross_block.eta)
+- [Branch merge](examples/assignment3/03_branch_merge.eta)
+- [Reassignment](examples/assignment3/04_reassignment.eta)
+- [Loop](examples/assignment3/05_loop.eta)
+
+See the [solution description](docs/assignment3-draft.md) and the
+[class compiler comparison](examples/assignment3/comparison.md) for verified
+results and reproduction commands.
+
+The class compiler is [Xaver Fabian's `compiler-construction-unitn`](https://github.com/XFabian/compiler-construction-unitn).
+Its original MIT notice is included in [LICENSE](LICENSE).
+
+<details>
+<summary>Previous assignments: loop examples and diagnostic tools</summary>
+
+## Assignment 2 — Better Diagnostics
 
 **Course:** Formal Languages & Compilers — University of Trento  
 **Authors:** Daulet Tlegenov and Othman Ouledbyi
@@ -126,3 +181,5 @@ docs/assignment2-writeup.md   Design, evaluation, and limitations
 examples/                    Inherited Assignment 1 loop examples
 run_examples.sh              Runner for the six inherited examples
 ```
+
+</details>

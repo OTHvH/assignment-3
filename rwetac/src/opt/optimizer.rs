@@ -8,6 +8,7 @@ use std::collections::HashSet;
 
 use tracing::{debug, info, warn};
 
+use crate::opt::available_expressions;
 use crate::opt::copies::AvailableCopiesAnalysis;
 use crate::opt::cfg::{self, Cfg};
 use crate::opt::dominators::{self};
@@ -196,6 +197,7 @@ fn run_pass(cfg: &mut Cfg, pass: Pass) -> bool {
             let res = solver.into_results();
             memory::store_to_load_forwarding(cfg, &res)
         }
+        Pass::Cse => available_expressions::eliminate_common_subexpressions(cfg),
     }
 }
 

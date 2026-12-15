@@ -1,0 +1,17 @@
+// Expected: 39. The calls return 25 and 14.
+change_operand(a: int, b: int): int {
+    x: int = a + b
+    a = a + 1
+    return x + (a + b)
+}
+
+change_result(a: int, b: int): int {
+    x: int = a + b
+    x = a - b
+    // x is no longer a holder; the generated temporary may still hold a + b.
+    return x + (a + b)
+}
+
+main(): int {
+    return change_operand(7, 5) + change_result(7, 5)
+}

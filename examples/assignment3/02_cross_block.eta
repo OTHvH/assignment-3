@@ -1,0 +1,13 @@
+// Expected: 48. The two calls return 36 and 12.
+cross_block(a: int, b: int, take: bool): int {
+    x: int = a + b
+    if take {
+        y: int = a + b
+        return x + y * 2
+    }
+    return x
+}
+
+main(): int {
+    return cross_block(7, 5, true) + cross_block(7, 5, false)
+}
